@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comida China FAMILIA - Auténtico Sabor Oriental</title>
+    <style>
+        :root {
+            --rojo: #C41E3A;
+            --rojo-oscuro: #8B0000;
+            --dorado: #D4A017;
+            --dorado-claro: #F5D77A;
+            --negro: #1A1A1A;
+            --negro-claro: #2D2D2D;
+            --blanco: #FFF8F0;
+            --beige: #FFF5E6;
+            --gris-texto: #444;
+            --sombra: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--blanco);
+            color: var(--negro);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--negro) 0%, #2D0000 50%, var(--rojo-oscuro) 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border-bottom: 3px solid var(--dorado);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 50px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            color: var(--dorado);
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1;
+        }
+
+        .logo-text .subtitle {
+            color: var(--dorado-claro);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: var(--dorado-claro);
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: var(--rojo);
+            color: #fff;
+            border-color: var(--dorado);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 160, 23, 0.3);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23C41E3A" width="100" height="100"/><circle cx="50" cy="50" r="40" fill="none" stroke="%23D4A017" stroke-width="0.5"/><circle cx="50" cy="50" r="30" fill="none" stroke="%23D4A017" stroke-width="0.3"/><circle cx="50" cy="50" r="20" fill="none" stroke="%23D4A017" stroke-width="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 25px;
+            text-align: center;
+            border-bottom: 5px solid var(--dorado);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            color: var(--dorado);
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+        }
+
+        .hero .hero-subtitle {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .btn-dorado {
+            background: linear-gradient(135deg, var(--dorado), #B8860B);
+            color: var(--negro);
+            box-shadow: 0 8px 25px rgba(212, 160, 23, 0.4);
+        }
+
+        .btn-dorado:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 160, 23, 0.6);
+        }
+
+        .btn-rojo {
+            background: var(--rojo);
+            color: #fff;
+            border: 2px solid var(--dorado);
+        }
+
+        .btn-rojo:hover {
+            background: var(--rojo-oscuro);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.5);
+        }
+
+        /* ===== INFO BAR ===== */
+        .info-bar {
+            background: var(--negro-claro);
+            padding: 20px 25px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            border-bottom: 2px solid var(--dorado);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--dorado-claro);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .info-item .icon {
+            font-size: 1.5rem;
+            background: var(--rojo);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        /* ===== SECCIONES GENERALES ===== */
+        section {
+            padding: 70px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--rojo-oscuro);
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '🥢';
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gris-texto);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== MENÚ CATEGORÍAS ===== */
+        .menu-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+        }
+
+        .menu-category {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--sombra);
+            border-top: 5px solid var(--rojo);
+            transition: transform 0.3s;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .menu-category h3 {
+            color: var(--rojo);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 2px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--dorado);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px dotted #ddd;
+            gap: 15px;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-name {
+            font-weight: 600;
+            color: var(--negro);
+            flex: 1;
+        }
+
+        .menu-item-desc {
+            font-size: 0.8rem;
+            color: #777;
+            font-weight: 400;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .menu-item-price {
+            font-weight: 800;
+            color: var(--rojo);
+            font-size: 1.1rem;
+            white-space: nowrap;
+            background: var(--beige);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* ===== MENÚS FAMILIARES ===== */
+        .menus-familiares {
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE8D0 100%);
+        }
+
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .family-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--sombra);
+            border: 2px solid var(--dorado);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .family-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .family-card.destacado {
+            border-color: var(--rojo);
+            background: linear-gradient(180deg, #FFF 0%, #FFF0F0 100%);
+        }
+
+        .family-card .badge {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: var(--rojo);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(196,30,58,0.4);
+        }
+
+        .family-card h3 {
+            font-size: 1.4rem;
+            color: var(--rojo-oscuro);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .family-card .includes {
+            list-style: none;
+            text-align: left;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+        }
+
+        .family-card .includes li::before {
+            content: '🥢 ';
+        }
+
+        .family-card .price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--rojo);
+            margin: 15px 0 5px;
+        }
+
+        /* ===== INFO RESTAURANTE ===== */
+        .info-restaurante {
+            background: var(--negro);
+            color: #fff;
+        }
+
+        .info-restaurante .section-title {
+            color: var(--dorado);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: var(--negro-claro);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid var(--dorado);
+        }
+
+        .info-card h4 {
+            color: var(--dorado);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .info-card p, .info-card li {
+            color: #ccc;
+            font-size: 0.95rem;
+            margin: 5px 0;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card ul li::before {
+            content: '✓ ';
+            color: var(--dorado);
+        }
+
+        .servicio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .servicio-tag {
+            background: var(--rojo);
+            color: #fff;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* ===== MAPA ===== */
+        .mapa-section {
+            padding: 0;
+        }
+
+        .mapa-container {
+            width: 100%;
+            height: 400px;
+            border-top: 5px solid var(--dorado);
+            border-bottom: 5px solid var(--dorado);
+        }
+
+        .mapa-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--negro);
+            color: #fff;
+            text-align: center;
+            padding: 30px 25px;
+            border-top: 3px solid var(--dorado);
+        }
+
+        .footer .footer-logo {
+            font-size: 2rem;
+            color: var(--dorado);
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .footer p {
+            color: #aaa;
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer .footer-icons {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: #fff;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(37,211,102,0.5);
+            z-index: 999;
+            text-decoration: none;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.6); }
+            70% { box-shadow: 0 0 0 25px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(37,211,102,0.7);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .logo-section {
+                flex-direction: column;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .menu-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .family-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+                padding: 8px 12px;
+            }
+        }
+
+        /* Botón volver arriba */
+        .back-to-top {
+            position: fixed;
+            bottom: 110px;
+            right: 35px;
+            background: var(--rojo);
+            color: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            z-index: 999;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            opacity: 0.8;
+        }
+
+        .back-to-top:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon">🐉</div>
+                <div class="logo-text">
+                    <h1>FAMILIA</h1>
+                    <span class="subtitle">Comida China</span>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#menus-familiares">Menús</a>
+                <a href="#aperitivos">Aperitivos</a>
+                <a href="#colaciones">Colaciones</a>
+                <a href="#platos">Platos</a>
+                <a href="#bebidas">Bebidas</a>
+                <a href="#info">Info</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h2>🐉 COMIDA CHINA FAMILIA</h2>
+            <p class="hero-subtitle">Auténtico sabor oriental desde Renca para toda la familia</p>
+            <div class="hero-buttons">
+                <a href="#menus-familiares" class="btn btn-dorado">Ver Menús</a>
+                <a href="tel:+56229336705" class="btn btn-rojo">📞 Llamar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO BAR -->
+    <div class="info-bar">
+        <div class="info-item">
+            <span class="icon">📍</span>
+            <span>Av. Vicuña Mackenna 7153, Renca</span>
+        </div>
+        <div class="info-item">
+            <span class="icon">🕐</span>
+            <span>Abierto hasta 11:00 p.m.</span>
+        </div>
+        <div class="info-item">
+            <span class="icon">💰</span>
+            <span>$10.000 - $15.000 p/p</span>
+        </div>
+        <div class="info-item">
+            <span class="icon">⭐</span>
+            <span>Recomendado por clientes</span>
+        </div>
+    </div>
+
+    <!-- MENÚS FAMILIARES -->
+    <section class="menus-familiares" id="menus-familiares">
+        <div class="container">
+            <h2 class="section-title">Menús Familiares</h2>
+            <p class="section-subtitle">¡Para compartir en familia! Todos incluyen soya.</p>
+            <div class="family-grid">
+                
+                <div class="family-card">
+                    <h3>👤 Menú para 1</h3>
+                    <ul class="includes">
+                        <li>2 Arrollado Primavera</li>
+                        <li>5 Wantán Frito</li>
+                        <li>1 Carne Mongoliana</li>
+                        <li>1 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$16.000</div>
+                </div>
+
+                <div class="family-card">
+                    <h3>👥 Menú para 2 "A"</h3>
+                    <ul class="includes">
+                        <li>1 Wantán Frito</li>
+                        <li>1 Arrollado Primavera</li>
+                        <li>1 Carne Mongoliana</li>
+                        <li>2 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$23.000</div>
+                </div>
+
+                <div class="family-card">
+                    <h3>👥 Menú para 2 "B"</h3>
+                    <ul class="includes">
+                        <li>1 Wantán Frito</li>
+                        <li>1 Chapsui de Ave</li>
+                        <li>1 Carne Mongoliana</li>
+                        <li>2 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$25.200</div>
+                </div>
+
+                <div class="family-card destacado">
+                    <span class="badge">⭐ ESPECIAL</span>
+                    <h3>👥 Menú para 2 Especial</h3>
+                    <ul class="includes">
+                        <li>1 Wantán Frito</li>
+                        <li>1 Arrollado Primavera</li>
+                        <li>1 Parrillada China</li>
+                        <li>2 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$27.000</div>
+                </div>
+
+                <div class="family-card">
+                    <h3>👨‍👩‍👦 Menú para 3</h3>
+                    <ul class="includes">
+                        <li>1 Wantán Frito</li>
+                        <li>1 Arrollado Primavera</li>
+                        <li>1 Carne Mongoliana</li>
+                        <li>1 Chapsui de Ave</li>
+                        <li>1 Chapsui de Carne</li>
+                        <li>3 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$43.000</div>
+                </div>
+
+                <div class="family-card">
+                    <h3>👨‍👩‍👧‍👦 Menú para 4</h3>
+                    <ul class="includes">
+                        <li>1 Wantán Frito</li>
+                        <li>1 Arrollado Primavera</li>
+                        <li>1 Pollo Mongoliano</li>
+                        <li>1 Chapsui de Carne</li>
+                        <li>1 Carne Mongoliana</li>
+                        <li>1 Chapsui de Ave</li>
+                        <li>4 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$56.000</div>
+                </div>
+
+                <div class="family-card">
+                    <h3>👨‍👩‍👧‍👦 Menú para 5</h3>
+                    <ul class="includes">
+                        <li>2 Wantán Frito</li>
+                        <li>1 Arrollado Primavera</li>
+                        <li>1 Arrollado de Marisco</li>
+                        <li>1 Carne Mongoliana</li>
+                        <li>1 Pollo Mongoliana</li>
+                        <li>1 Chapsui de Ave / Carne</li>
+                        <li>5 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$70.000</div>
+                </div>
+
+                <div class="family-card">
+                    <h3>👨‍👩‍👧‍👦 Menú para 6</h3>
+                    <ul class="includes">
+                        <li>2 Wantán Frito</li>
+                        <li>1 Arrollado Primavera</li>
+                        <li>1 Arrollado de Marisco</li>
+                        <li>1 Diente Dragón Carne</li>
+                        <li>1 Carne Mongoliana</li>
+                        <li>1 Pollo Mongoliano</li>
+                        <li>1 Chapsui de Ave</li>
+                        <li>1 Costillar Cantonés</li>
+                        <li>6 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$83.000</div>
+                </div>
+
+                <div class="family-card">
+                    <h3>🎉 Menú para 8</h3>
+                    <ul class="includes">
+                        <li>2 Wantán Frito</li>
+                        <li>2 Arrollado Primavera</li>
+                        <li>1 Arrollado de Marisco</li>
+                        <li>1 Diente Dragón Carne</li>
+                        <li>1 Carne Mongoliana</li>
+                        <li>1 Pollo Mongoliano</li>
+                        <li>1 Chapsui de Ave / Carne</li>
+                        <li>1 Costillar Cantonés</li>
+                        <li>8 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$100.000</div>
+                </div>
+
+                <div class="family-card destacado">
+                    <span class="badge">🔥 POPULAR</span>
+                    <h3>🎊 Menú para 10</h3>
+                    <ul class="includes">
+                        <li>3 Wantán Frito</li>
+                        <li>2 Arrollado Primavera</li>
+                        <li>1 Arrollado de Marisco</li>
+                        <li>1 Diente Dragón Carne</li>
+                        <li>2 Carne Mongoliana</li>
+                        <li>1 Pollo Mongoliano</li>
+                        <li>2 Chapsui de Ave</li>
+                        <li>1 Costillar Cantonés</li>
+                        <li>10 Arroz Chaufán</li>
+                    </ul>
+                    <div class="price">$120.000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLACIONES -->
+    <section id="colaciones">
+        <div class="container">
+            <h2 class="section-title">Colaciones</h2>
+            <p class="section-subtitle">¡Perfectas para el almuerzo!</p>
+            
+            <div class="menu-categories">
+                <div class="menu-category">
+                    <h3>🍚 Colación con Arroz</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne, Pollo o Cerdo Mongoliano / Chapsui Pollo o Carne / Diente Dragón / Carne y Pollo Mongoliano</span>
+                        <span class="menu-item-price">$8.500</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>🍟 Colación con Papas Fritas</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne, Pollo o Cerdo Mongoliano / Chapsui Pollo o Carne / Diente Dragón / Carne y Pollo Mongoliano</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>🌟 Colación Especial con Arroz</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne/Pollo con Champiñones, Algas, Chitén, solo sin Cebollín, Cerdo/Pollo con Piña y Arrollado de Marisco</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>🌟 Colación Especial con Papas</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne/Pollo con Champiñones, Algas, Chitén, solo sin Cebollín, Cerdo/Pollo con Piña y Arrollado de Marisco</span>
+                        <span class="menu-item-price">$9.500</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>🍗 Pollo Crispy</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Crispy + papas fritas (5 piezas)</span>
+                        <span class="menu-item-price">$8.900</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Crispy + papas fritas (15 trocitos)</span>
+                        <span class="menu-item-price">$8.900</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Crispy (20 trocitos)</span>
+                        <span class="menu-item-price">$8.900</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Crispy (9 piezas)</span>
+                        <span class="menu-item-price">$10.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APERITIVOS -->
+    <section style="background: var(--beige);" id="aperitivos">
+        <div class="container">
+            <h2 class="section-title">Aperitivos</h2>
+            <p class="section-subtitle">¡Para abrir el apetito!</p>
+            
+            <div class="menu-categories">
+                <div class="menu-category">
+                    <h3>🥟 Clásicos</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Wantán Frito <span class="menu-item-desc">Masa frita (10 unid.)</span></span>
+                        <span class="menu-item-price">$4.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Copa de Oro <span class="menu-item-desc">Masa frita en copa con carne, pollo y camarón (8 unid.)</span></span>
+                        <span class="menu-item-price">$9.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Arrollado Primavera <span class="menu-item-desc">Frito con verduras y carne (5 unid.)</span></span>
+                        <span class="menu-item-price">$4.800</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Arrollado Queso Solo <span class="menu-item-desc">(5 unid.)</span></span>
+                        <span class="menu-item-price">$5.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Arrollado Queso Jamón <span class="menu-item-desc">(5 unid.)</span></span>
+                        <span class="menu-item-price">$5.500</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>🥠 Especiales</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Hunán <span class="menu-item-desc">Ají relleno con pasta de pescado (10 unid.)</span></span>
+                        <span class="menu-item-price">$7.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Camarón con Queso <span class="menu-item-desc">Empanadita frita con queso y cebollín (5 unid.)</span></span>
+                        <span class="menu-item-price">$7.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Mandarín <span class="menu-item-desc">Empanadita frita rellena con pollo (5 unid.)</span></span>
+                        <span class="menu-item-price">$6.500</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>🥟 Gyosas</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Gyosas de Pollo, Carne o Camarón <span class="menu-item-desc">(5 unid.)</span></span>
+                        <span class="menu-item-price">$6.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Gyosas de Verduras <span class="menu-item-desc">(5 unid.)</span></span>
+                        <span class="menu-item-price">$5.600</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>🍟 Papas Fritas</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Papas Fritas Chicas</span>
+                        <span class="menu-item-price">$4.300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Papas Fritas Medianas</span>
+                        <span class="menu-item-price">$5.300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Papas Fritas Grandes</span>
+                        <span class="menu-item-price">$6.300</span>
+                    </div>
+                </div>
+
+                <div class="menu-category" style="grid-column: 1 / -1; border-top: 5px solid var(--dorado);">
+                    <h3>🎉 Tabla Familiar para Compartir</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Mix de aperitivos: 5 Wantán, 2 Arrollado Primavera, 2 Queso Jamón, 2 Queso Solo, 2 Camarón Queso, 2 Pollo Mandarín, 2 Gyosas Pollo, 1 Papa Chica</span>
+                        <span class="menu-item-price">$18.500</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLATOS PRINCIPALES -->
+    <section id="platos">
+        <div class="container">
+            <h2 class="section-title">Platos Principales</h2>
+            <p class="section-subtitle">Nuestras especialidades de la casa</p>
+            
+            <div class="menu-categories">
+                <!-- Sopas -->
+                <div class="menu-category">
+                    <h3>🍜 Sopas</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Sopa de Mariscos <span class="menu-item-desc">Congrio, locos, ostiones, camarones, algas y champiñones</span></span>
+                        <span class="menu-item-price">$7.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Sopa I Fu Min <span class="menu-item-desc">Pollo, tallarines de huevo, champiñones y wantán</span></span>
+                        <span class="menu-item-price">$7.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Sopa Wantán <span class="menu-item-desc">Sopa de pollo con wantán</span></span>
+                        <span class="menu-item-price">$7.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Sopa Hanchow <span class="menu-item-desc">Huevo y fansi (fideos de arroz)</span></span>
+                        <span class="menu-item-price">$7.000</span>
+                    </div>
+                </div>
+
+                <!-- Arroces -->
+                <div class="menu-category">
+                    <h3>🍚 Arroces</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Arroz Chaufán</span>
+                        <span class="menu-item-price">$2.800</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Arroz Chaufán Especial <span class="menu-item-desc">Carne, pollo, verduras y camarones</span></span>
+                        <span class="menu-item-price">$8.800</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Arroz Blanco <span class="menu-item-desc">Arroz cocido sin sal</span></span>
+                        <span class="menu-item-price">$2.000</span>
+                    </div>
+                </div>
+
+                <!-- Diente de Dragón -->
+                <div class="menu-category">
+                    <h3>🐉 Diente de Dragón</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Diente de Dragón con Ave</span>
+                        <span class="menu-item-price">$8.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Diente de Dragón con Camarones</span>
+                        <span class="menu-item-price">$10.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Diente de Dragón Especial <span class="menu-item-desc">Algas, champiñones, carne, pollo, camarones</span></span>
+                        <span class="menu-item-price">$9.800</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Diente de Dragón con Cerdo</span>
+                        <span class="menu-item-price">$8.800</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Diente de Dragón con Carne</span>
+                        <span class="menu-item-price">$8.800</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Diente de Dragón con Algas y Champiñones</span>
+                        <span class="menu-item-price">$8.800</span>
+                    </div>
+                </div>
+
+                <!-- Carnes -->
+                <div class="menu-category">
+                    <h3>🥩 Carnes</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Costillar Cantonés <span class="menu-item-desc">Cerdo arrebozado con piña y salsa tamarindo</span></span>
+                        <span class="menu-item-price">$9.300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Cerdo Mongoliano <span class="menu-item-desc">Cerdo salteado con salsa china picante</span></span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne Mongoliana <span class="menu-item-desc">Carne salteada con salsa china picante</span></span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne con Algas</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne a la China</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne con Champiñones</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne al Ajo</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne Chitén <span class="menu-item-desc">Verduras surtidas y almendras</span></span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne Tausí <span class="menu-item-desc">Salsa de poroto negro</span></span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne Especial</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne Sola</span>
+                        <span class="menu-item-price">$10.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne con Diente de Dragón</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                </div>
+
+                <!-- Pollos -->
+                <div class="menu-category">
+                    <h3>🍗 Pollos</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Solo</span>
+                        <span class="menu-item-price">$10.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Camarón <span class="menu-item-desc">Pollo deshuesado con camarón</span></span>
+                        <span class="menu-item-price">$11.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Mongoliano <span class="menu-item-desc">Salsa china picante y cebollines</span></span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo a la China</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Chicharrón <span class="menu-item-desc">Frito con condimentos chinos</span></span>
+                        <span class="menu-item-price">$9.800</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Tausí <span class="menu-item-desc">Con frijoles negros chinos</span></span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo con Champiñones</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Algas</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo con Diente de Dragón</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Chitén <span class="menu-item-desc">Verduras y almendras</span></span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Piña <span class="menu-item-desc">Arrebozado con piña y tamarindo</span></span>
+                        <span class="menu-item-price">$9.300</span>
+                    </div>
+                </div>
+
+                <!-- Chaumín -->
+                <div class="menu-category">
+                    <h3>🍝 Chaumín (Tallarines)</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Cerdo Chaumín</span>
+                        <span class="menu-item-price">$9.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Carne Chaumín</span>
+                        <span class="menu-item-price">$9.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Pollo Chaumín</span>
+                        <span class="menu-item-price">$9.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Camarón Chaumín</span>
+                        <span class="menu-item-price">$10.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Chaumín Especial <span class="menu-item-desc">Carne, pollo, camarón, algas y champiñón</span></span>
+                        <span class="menu-item-price">$9.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Chaumín Verduras</span>
+                        <span class="menu-item-price">$8.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Chaumín Solo</span>
+                        <span class="menu-item-price">$8.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Fideo de Arroz Chino Solo</span>
+                        <span class="menu-item-price">$9.000</span>
+                    </div>
+                </div>
+
+                <!-- Chapsui -->
+                <div class="menu-category">
+                    <h3>🥬 Chapsui (Verduras Salteadas)</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Chapsui de Carne</span>
+                        <span class="menu-item-price">$8.300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Chapsui de Cerdo</span>
+                        <span class="menu-item-price">$8.300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Chapsui de Camarones</span>
+                        <span class="menu-item-price">$9.800</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Chapsui Especial <span class="menu-item-desc">Carne, pollo, cerdo y camarones</span></span>
+                        <span class="menu-item-price">$9.300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Chapsui de Ave</span>
+                        <span class="menu-item-price">$8.300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Chapsui de Verduras con Algas y Champiñón</span>
+                        <span class="menu-item-price">$8.000</span>
+                    </div>
+                </div>
+
+                <!-- Mariscos -->
+                <div class="menu-category">
+                    <h3>🦐 Mariscos</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Arrollado de Mariscos <span class="menu-item-desc">Pescado molido en panqueque a baño maría</span></span>
+                        <span class="menu-item-price">$9.300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Camarones Yangtzé <span class="menu-item-desc">Medallones fritos arrebozados</span></span>
+                        <span class="menu-item-price">$13.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Camarones Fuyón <span class="menu-item-desc">Tortilla de huevo con camarones</span></span>
+                        <span class="menu-item-price">$13.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Camarones Tausí <span class="menu-item-desc">Con salsa tausí y cebollines</span></span>
+                        <span class="menu-item-price">$13.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Camarones a la China <span class="menu-item-desc">Algas, champiñones y salsa a la ostra</span></span>
+                        <span class="menu-item-price">$13.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Camarones Cebollín</span>
+                        <span class="menu-item-price">$13.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Camarones con Algas</span>
+                        <span class="menu-item-price">$13.000</span>
+                    </div>
+                </div>
+
+                <!-- Parrilladas -->
+                <div class="menu-category" style="grid-column: 1 / -1; border-top: 5px solid var(--dorado);">
+                    <h3>🔥 Parrilladas</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Parrillada China <span class="menu-item-desc">Carne, pollo, camarón, champiñón, cerdo, algas y cebollín</span></span>
+                        <span class="menu-item-price">$11.500</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Parrillada de Mariscos <span class="menu-item-desc">Marisco surtido, camarones, algas y champiñón</span></span>
+                        <span class="menu-item-price">$13.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Parrillada China para Llevar</span>
+                        <span class="menu-item-price">$13.000</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Parrillada Marisco para Llevar</span>
+                        <span class="menu-item-price">$14.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEBIDAS Y AGREGADOS -->
+    <section style="background: var(--beige);" id="bebidas">
+        <div class="container">
+            <h2 class="section-title">Bebidas y Agregados</h2>
+            
+            <div class="menu-categories">
+                <div class="menu-category">
+                    <h3>🥤 Bebidas 1,5 Lts.</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Coca Cola, Pepsi, Pepsi Zero, Bilz y Pap, Limon Soda, Kem, Crush Orange y Jugo de Durazno Watt's</span>
+                        <span class="menu-item-price">$3.500</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>🥫 Bebida Lata 350 cc</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Coca Cola, Pepsi, Pepsi Zero, Bilz y Pap, Limon Soda, Kem, Crush Orange</span>
+                        <span class="menu-item-price">$1.800</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>🍹 Jugos Naturales</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Piña, Mango, Frutilla, Chirimoya y Frambuesa</span>
+                        <span class="menu-item-price">$3.000</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>💧 Agua Mineral 600 ml</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Con o Sin gas</span>
+                        <span class="menu-item-price">$1.500</span>
+                    </div>
+                </div>
+
+                <div class="menu-category" style="grid-column: 1 / -1; border-top: 5px solid var(--dorado);">
+                    <h3>🧂 Agregados</h3>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Soya <span class="menu-item-desc">Incluida con Aperitivos o Menú</span></span>
+                        <span class="menu-item-price">$300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Ají</span>
+                        <span class="menu-item-price">$300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Tamarindo</span>
+                        <span class="menu-item-price">$500</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMACIÓN DEL RESTAURANTE -->
+    <section class="info-restaurante" id="info">
+        <div class="container">
+            <h2 class="section-title">Información del Restaurante</h2>
+            <p class="section-subtitle" style="color:#ccc;">Todo lo que necesitas saber</p>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>📍 Ubicación</h4>
+                    <p>Av. Vicuña Mackenna 7153, Renca<br>Región Metropolitana, Chile</p>
+                    <p>📞 (2) 2933 6705</p>
+                    <p><strong>Estacionamiento gratuito</strong> (disponibilidad limitada)</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>🕐 Horarios</h4>
+                    <p>🕛 Lunes a Domingo<br>Horario de almuerzo y cena<br><strong>Cierra a las 11:00 p.m.</strong></p>
+                </div>
+
+                <div class="info-card">
+                    <h4>💳 Pagos</h4>
+                    <ul>
+                        <li>Tarjetas de Crédito</li>
+                        <li>Tarjetas de Débito</li>
+                        <li>Pagos móviles NFC</li>
+                        <li>Efectivo</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h4>🍽️ Servicios</h4>
+                    <div class="servicio-tags">
+                        <span class="servicio-tag">Para Llevar</span>
+                        <span class="servicio-tag">Consumo en Local</span>
+                        <span class="servicio-tag">Reservas</span>
+                        <span class="servicio-tag">Sanitario</span>
+                        <span class="servicio-tag">♿ Accesible</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>👨‍👩‍👧‍👦 Ambiente</h4>
+                    <div class="servicio-tags">
+                        <span class="servicio-tag">A la moda</span>
+                        <span class="servicio-tag">Agradable</span>
+                        <span class="servicio-tag">Informal</span>
+                        <span class="servicio-tag">Relajado</span>
+                        <span class="servicio-tag">Grupos</span>
+                        <span class="servicio-tag">Niños</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>⭐ Popular para</h4>
+                    <ul>
+                        <li>Almuerzo</li>
+                        <li>Cena en solitario</li>
+                        <li>Grupos familiares</li>
+                        <li>Menú para niños disponible</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h4>♿ Accesibilidad</h4>
+                    <ul>
+                        <li>Entrada accesible para silla de ruedas</li>
+                        <li>Espacio accesible para silla de ruedas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="mapa-section" id="contacto">
+        <div class="mapa-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d832.493367867085!2d-70.705!3d-33.405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662c0f0f0f0f0f0%3A0x0!2zMzPCsDI0JzE4LjAiUyA3MMKwNDInMTguMCJX!5e0!3m2!1ses!2scl!4v1700000000000!5m2!1ses!2scl" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-icons">🐉🥢🐉</div>
+        <div class="footer-logo">COMIDA CHINA FAMILIA</div>
+        <p>Av. Vicuña Mackenna 7153, Renca, Región Metropolitana</p>
+        <p>📞 (2) 2933 6705 | Cierra 11:00 p.m.</p>
+        <p style="margin-top:10px; color:var(--dorado);">✨ Pagos con tarjetas de crédito, débito y NFC ✨</p>
+        <p style="margin-top:5px; color:#888;">♿ Entrada y espacio accesible | 🅿️ Estacionamiento gratuito</p>
+        <p style="margin-top:15px; color:#666; font-size:0.8rem;">© 2024 Comida China FAMILIA - Todos los derechos reservados</p>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/569XXXXXXXX?text=Hola%20Comida%20China%20FAMILIA,%20quiero%20hacer%20un%20pedido" 
+       class="whatsapp-float" 
+       target="_blank" 
+       title="¡Pide por WhatsApp!">
+        💬
+    </a>
+
+    <!-- BACK TO TOP -->
+    <a href="#inicio" class="back-to-top" title="Volver arriba">⬆</a>
+
+</body>
+</html>
